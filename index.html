@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Univértix Matipó – Uma única ESCOLHA, uma só UNIVÉRTIX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* ── Brand Colors ── */
+    --blue:        #003274;
+    --blue-dark:   #001f4a;
+    --blue-mid:    #004090;
+    --blue-light:  #e8eef7;
+    --blue-xlight: #f0f4fb;
+    --red:         #bb1f27;
+    --red-dark:    #8f1218;
+    --red-light:   #fdf0f0;
+    --gray-dark:   #403d3e;
+    --gray-mid:    #6b6869;
+    --gray-light:  #c8c7c7;
+    --gray-xlight: #f4f4f4;
+    --white:       #ffffff;
+
+    /* ── Derived ── */
+    --text-primary:   var(--gray-dark);
+    --text-secondary: var(--gray-mid);
+    --bg-section:     var(--gray-xlight);
+    --border:         #e2e2e2;
+
+    /* ── Type ── */
+    --font-head:  'Poppins', system-ui, sans-serif;
+    --font-body:  'Lora', Georgia, serif;
+
+    /* ── Radius / Shadow ── */
+    --r-sm:  6px;
+    --r-md:  12px;
+    --r-lg:  20px;
+    --r-xl:  28px;
+    --sh-sm: 0 2px 10px rgba(0,50,116,.08);
+    --sh-md: 0 6px 28px rgba(0,50,116,.13);
+    --sh-lg: 0 16px 56px rgba(0,50,116,.18);
+    --sh-xl: 0 28px 80px rgba(0,50,116,.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a   { text-decoration: none; color: inherit; }
+
+  /* ─── LAYOUT ──────── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .section    { padding: 88px 0; }
+  .section-sm { padding: 56px 0; }
+  .section-lg { padding: 108px 0; }
+
+  /* ─── LABELS ──────── */
+  .tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--blue-light); color: var(--blue);
+    font-family: var(--font-head); font-size: .7rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--red); border-radius: 50%;
+  }
+  .tag--light { background: rgba(255,255,255,.15); color: rgba(255,255,255,.9); }
+  .tag--light::before { background: var(--red); }
+
+  /* ─── TYPOGRAPHY ─────── */
+  .sec-title {
+    font-family: var(--font-head); font-size: clamp(1.85rem,3.5vw,2.7rem);
+    font-weight: 800; color: var(--blue); line-height: 1.15;
+  }
+  .sec-sub {
+    font-size: 1rem; color: var(--text-secondary);
+    max-width: 540px; margin-top: 10px;
+  }
+  .sec-header { margin-bottom: 52px; }
+  .sec-header--center { text-align: center; }
+  .sec-header--center .sec-sub { margin-left: auto; margin-right: auto; }
+
+  /* ─── BUTTONS ──────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: .9rem;
+    padding: 14px 28px; border-radius: var(--r-sm); cursor: pointer; border: none;
+    letter-spacing: .02em; transition: transform .15s, box-shadow .15s, background .15s;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--red {
+    background: var(--red); color: var(--white);
+    box-shadow: 0 6px 24px rgba(187,31,39,.35);
+  }
+  .btn--red:hover { background: var(--red-dark); box-shadow: 0 10px 32px rgba(187,31,39,.45); }
+  .btn--blue {
+    background: var(--blue); color: var(--white);
+    box-shadow: 0 6px 24px rgba(0,50,116,.3);
+  }
+  .btn--blue:hover { background: var(--blue-dark); box-shadow: 0 10px 32px rgba(0,50,116,.4); }
+  .btn--outline-white {
+    background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,.5);
+  }
+  .btn--outline-white:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.8); }
+  .btn--lg { padding: 17px 34px; font-size: .97rem; }
+
+  /* ─── TOP BAR ─────── */
+  .topbar {
+    background: var(--blue-dark); color: rgba(255,255,255,.88);
+    font-family: var(--font-head); font-size: .78rem; font-weight: 500;
+    text-align: center; padding: 10px 24px;
+    display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  }
+  .topbar strong { color: var(--white); }
+  .topbar__pill {
+    background: var(--red); color: var(--white);
+    padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: .74rem;
+  }
+
+  /* ─── NAV ─────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 200;
+    background: var(--white);
+    border-bottom: 3px solid var(--red);
+    box-shadow: 0 2px 20px rgba(0,0,0,.08);
+  }
+  .nav__inner {
+    max-width: 1140px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav__logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav__logo-icon {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* SVG logo mark replicating the V shape */
+  .nav__logo-icon svg { width: 40px; height: 40px; }
+  .nav__logo-text {
+    font-family: var(--font-head); font-weight: 900;
+    font-size: 1.25rem; color: var(--blue); letter-spacing: -.01em;
+  }
+  .nav__logo-sub {
+    font-family: var(--font-head); font-size: .65rem; font-weight: 500;
+    color: var(--text-secondary); display: block; line-height: 1;
+  }
+  .nav__right { display: flex; align-items: center; gap: 16px; }
+  .nav__tel {
+    font-family: var(--font-head); font-size: .82rem; font-weight: 600;
+    color: var(--blue); display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ─── HERO ─────────── */
+  .hero {
+    position: relative; overflow: hidden; min-height: 100vh;
+    background: var(--blue-dark);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero__bg {
+    position: absolute; inset: 0;
+    background-image: url('https://matipo.univertix.edu.br/_next/image?url=%2Fimages%2Fpages%2Fpesquisa%2Fbanner-hero.jpg&w=1920&q=75');
+    background-size: cover; background-position: center 25%;
+    opacity: .22;
+  }
+  .hero__overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg,
+      rgba(0,31,74,.97) 0%,
+      rgba(0,50,116,.88) 50%,
+      rgba(0,31,74,.72) 100%);
+  }
+  /* Red accent stripe on left */
+  .hero__stripe {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 6px; background: var(--red);
+  }
+  /* Geometric red shape top-right */
+  .hero__shape {
+    position: absolute; right: 0; top: 0;
+    width: 0; height: 0;
+    border-top: 320px solid rgba(187,31,39,.18);
+    border-left: 320px solid transparent;
+  }
+  .hero__shape2 {
+    position: absolute; right: 60px; top: 60px;
+    width: 0; height: 0;
+    border-top: 160px solid rgba(255,255,255,.04);
+    border-left: 160px solid transparent;
+  }
+
+  .hero__content {
+    position: relative; z-index: 2;
+    padding: 100px 0 80px;
+  }
+  .hero__eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); color: var(--white);
+    font-family: var(--font-head); font-size: .73rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 7px 16px; border-radius: var(--r-sm);
+    margin-bottom: 24px;
+  }
+  .hero__eyebrow-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.8);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  .hero__title {
+    font-family: var(--font-head); font-weight: 900;
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    color: var(--white); line-height: 1.1; margin-bottom: 8px;
+    max-width: 760px;
+  }
+  .hero__title span { color: var(--red); }
+  .hero__slogan {
+    font-family: var(--font-body); font-style: italic;
+    font-size: clamp(.95rem, 1.8vw, 1.15rem);
+    color: rgba(255,255,255,.65); margin-bottom: 16px;
+  }
+  .hero__subtitle {
+    font-size: clamp(.95rem, 1.6vw, 1.08rem);
+    color: rgba(255,255,255,.75); max-width: 560px;
+    margin-bottom: 40px; font-family: var(--font-head); font-weight: 400; line-height: 1.7;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 60px; }
+
+  /* Stats bar */
+  .hero__stats {
+    display: flex; flex-wrap: wrap; gap: 2px;
+    max-width: 800px;
+  }
+  .hero__stat {
+    flex: 1; min-width: 120px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+    padding: 18px 16px; text-align: center;
+    transition: background .2s;
+  }
+  .hero__stat:first-child { border-left: 3px solid var(--red); }
+  .hero__stat:hover { background: rgba(255,255,255,.12); }
+  .hero__stat-num {
+    font-family: var(--font-head); font-weight: 900;
+    font-size: 1.85rem; color: var(--white); display: block; line-height: 1;
+  }
+  .hero__stat-num span { color: var(--red); }
+  .hero__stat-lbl {
+    font-family: var(--font-head); font-size: .68rem; font-weight: 600;
+    color: rgba(255,255,255,.5); text-transform: uppercase;
+    letter-spacing: .07em; margin-top: 4px; display: block;
+  }
+
+  /* ─── CREDIVÉRTIX BAND ── */
+  .credband {
+    background: var(--red);
+    padding: 18px 24px;
+  }
+  .credband__inner {
+    max-width: 1140px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; flex-wrap: wrap;
+    font-family: var(--font-head); color: var(--white);
+  }
+  .credband__icon { font-size: 1.3rem; }
+  .credband__text { font-size: .95rem; font-weight: 600; }
+  .credband__highlight {
+    background: rgba(255,255,255,.2); padding: 4px 14px;
+    border-radius: 4px; font-weight: 800; letter-spacing: .02em;
+  }
+
+  /* ─── TRUST BAR ────── */
+  .trustbar {
+    background: var(--white);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+  }
+  .trustbar__inner {
+    max-width: 1140px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 28px;
+  }
+  .trustbar__item {
+    display: flex; align-items: center; gap: 9px;
+    font-family: var(--font-head); font-size: .82rem; font-weight: 600;
+    color: var(--blue);
+  }
+  .trustbar__item svg { color: var(--red); flex-shrink: 0; }
+  .trustbar__divider {
+    width: 1px; height: 24px; background: var(--border);
+  }
+
+  /* ─── METHODOLOGY ──── */
+  .method { background: var(--bg-section); }
+  .method__grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+  }
+  @media(max-width:768px){ .method__grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  .method__steps { display: flex; flex-direction: column; gap: 0; }
+  .method__step {
+    display: flex; gap: 20px;
+    padding: 28px 24px;
+    border-left: 4px solid transparent;
+    transition: border-color .2s, background .2s;
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  }
+  .method__step:hover, .method__step.active {
+    border-left-color: var(--red); background: var(--white);
+    box-shadow: var(--sh-sm);
+  }
+  .method__step-num {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--blue); border-radius: var(--r-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 1.1rem; font-weight: 900; color: var(--white);
+  }
+  .method__step:hover .method__step-num,
+  .method__step.active .method__step-num { background: var(--red); }
+  .method__step-title {
+    font-family: var(--font-head); font-weight: 700; font-size: .95rem;
+    color: var(--blue); margin-bottom: 5px;
+  }
+  .method__step-desc { font-size: .88rem; color: var(--text-secondary); line-height: 1.65; }
+
+  .method__visual {
+    position: relative; border-radius: var(--r-lg); overflow: hidden;
+    aspect-ratio: 4/3.2; background: var(--blue-dark);
+  }
+  .method__visual img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+  .method__visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,31,74,.9));
+    z-index: 1;
+  }
+  .method__visual-play {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .method__play-btn {
+    width: 72px; height: 72px; background: var(--red);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(187,31,39,.5);
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+  }
+  .method__play-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(187,31,39,.6); }
+  .method__visual-caption {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+    padding: 20px 24px;
+    font-family: var(--font-head); font-size: .88rem; font-weight: 600; color: var(--white);
+  }
+
+  /* ─── WHY ─────────── */
+  .why { background: var(--white); }
+  .why__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media(max-width:600px){ .why__grid { grid-template-columns: 1fr; } }
+
+  .why__card {
+    padding: 30px; border-radius: var(--r-md);
+    border: 1px solid var(--border); background: var(--white);
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: box-shadow .2s, transform .2s, border-color .2s;
+  }
+  .why__card:hover { box-shadow: var(--sh-md); transform: translateY(-3px); border-color: var(--blue-light); }
+  .why__icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: var(--blue-light); border-radius: var(--r-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why__icon svg { color: var(--blue); }
+  .why__card-title {
+    font-family: var(--font-head); font-weight: 700; font-size: .95rem;
+    color: var(--blue); margin-bottom: 6px;
+  }
+  .why__card-desc { font-size: .88rem; color: var(--text-secondary); line-height: 1.65; }
+
+  .why__quote-block {
+    margin-top: 44px; padding: 40px; border-radius: var(--r-lg);
+    background: var(--blue); border-left: 6px solid var(--red);
+    display: flex; gap: 28px; align-items: center;
+  }
+  @media(max-width:600px){ .why__quote-block { flex-direction: column; text-align: center; } }
+  .why__quote-avatar {
+    width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%;
+    background: var(--blue-mid); overflow: hidden;
+    border: 3px solid var(--red);
+  }
+  .why__quote-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .why__quote-text {
+    font-family: var(--font-body); font-size: 1.1rem; font-style: italic;
+    color: rgba(255,255,255,.9); line-height: 1.6;
+  }
+  .why__quote-author {
+    margin-top: 10px; font-family: var(--font-head); font-size: .8rem;
+    font-weight: 700; color: rgba(255,255,255,.5); font-style: normal;
+  }
+
+  /* ─── PILLARS ──────── */
+  .pillars { background: var(--bg-section); }
+  .pillars__grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px;
+  }
+  @media(max-width:900px){ .pillars__grid { grid-template-columns: repeat(4,1fr); } }
+  @media(max-width:560px){ .pillars__grid { grid-template-columns: repeat(3,1fr); } }
+
+  .pillar-card {
+    background: var(--white); border-radius: var(--r-md);
+    padding: 24px 16px; text-align: center;
+    border: 1px solid var(--border);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .pillar-card:hover { box-shadow: var(--sh-md); transform: translateY(-3px); }
+  .pillar-card__icon {
+    width: 48px; height: 48px; margin: 0 auto 12px;
+    background: var(--blue-light); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+  }
+  .pillar-card__label {
+    font-family: var(--font-head); font-size: .78rem; font-weight: 700;
+    color: var(--blue); text-transform: uppercase; letter-spacing: .05em;
+  }
+
+  /* ─── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+  .testimonials__grid {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+  }
+  @media(max-width:1024px){ .testimonials__grid { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:560px ){ .testimonials__grid { grid-template-columns: 1fr; } }
+
+  .tcard {
+    background: var(--bg-section); border-radius: var(--r-md);
+    padding: 28px; border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 16px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .tcard:hover { box-shadow: var(--sh-md); transform: translateY(-3px); }
+  .tcard__stars { color: var(--red); font-size: 1rem; letter-spacing: 2px; }
+  .tcard__text {
+    font-size: .9rem; color: var(--gray-mid); font-style: italic; line-height: 1.7; flex: 1;
+  }
+  .tcard__author {
+    display: flex; align-items: center; gap: 12px;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .tcard__avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--blue); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 1rem; font-weight: 800; color: var(--white);
+    flex-shrink: 0;
+  }
+  .tcard__name { font-family: var(--font-head); font-weight: 700; font-size: .88rem; color: var(--blue); }
+  .tcard__role { font-family: var(--font-head); font-size: .75rem; color: var(--text-secondary); }
+
+  /* ─── LOCATION ──────── */
+  .location { background: var(--bg-section); }
+  .location__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+  @media(max-width:768px){ .location__grid { grid-template-columns: 1fr; } }
+
+  .location__map {
+    border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--sh-lg); aspect-ratio: 4/3;
+    border: 3px solid var(--blue-light);
+  }
+  .location__map iframe { width: 100%; height: 100%; border: none; }
+
+  .location__items { display: flex; flex-direction: column; gap: 16px; }
+  .location__item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 22px; background: var(--white);
+    border-radius: var(--r-md); border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+  }
+  .location__ico {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--blue-light); border-radius: var(--r-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+  }
+  .location__item-title {
+    font-family: var(--font-head); font-weight: 700; font-size: .88rem;
+    color: var(--blue); margin-bottom: 4px;
+  }
+  .location__item-text { font-size: .86rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ─── FAQ ─────────── */
+  .faq { background: var(--white); }
+  .faq__list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+  .faq__item {
+    border-radius: var(--r-sm); border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq__q {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; background: none; border: none; cursor: pointer;
+    font-family: var(--font-head); font-weight: 700; font-size: .93rem;
+    color: var(--blue); text-align: left; gap: 16px;
+  }
+  .faq__q:hover { background: var(--blue-xlight); }
+  .faq__item.open .faq__q { background: var(--blue); color: var(--white); }
+  .faq__chevron {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 50%; background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .25s; color: var(--blue);
+  }
+  .faq__item.open .faq__chevron { transform: rotate(180deg); background: var(--red); color: var(--white); }
+  .faq__a {
+    max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s;
+    padding: 0 24px; color: var(--text-secondary); font-size: .92rem; line-height: 1.7;
+  }
+  .faq__item.open .faq__a { max-height: 200px; padding: 18px 24px 22px; }
+
+  /* ─── CTA ─────────── */
+  .cta-sec {
+    background: var(--blue-dark); position: relative; overflow: hidden; padding: 96px 0;
+  }
+  .cta-sec::before {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 0; height: 0;
+    border-top: 400px solid rgba(187,31,39,.12);
+    border-left: 400px solid transparent;
+  }
+  .cta-sec::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 6px; top: 0; background: var(--red);
+  }
+  .cta-sec__inner {
+    position: relative; z-index: 1; text-align: center;
+    max-width: 640px; margin: 0 auto; padding: 0 24px;
+  }
+  .cta-sec__title {
+    font-family: var(--font-head); font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem); color: var(--white); margin-bottom: 14px;
+  }
+  .cta-sec__title span { color: var(--red); }
+  .cta-sec__sub {
+    font-family: var(--font-head); font-size: .97rem; font-weight: 400;
+    color: rgba(255,255,255,.65); margin-bottom: 36px; line-height: 1.7;
+  }
+  .cta-sec__actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .cta-sec__footnote {
+    margin-top: 24px; font-family: var(--font-head); font-size: .82rem;
+    color: rgba(255,255,255,.4);
+  }
+  .cta-sec__footnote a { color: rgba(255,255,255,.7); font-weight: 600; }
+
+  /* ─── FOOTER ──────── */
+  .footer { background: var(--blue-dark); padding: 60px 0 28px; }
+  .footer__grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px;
+  }
+  @media(max-width:768px){ .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:480px){ .footer__grid { grid-template-columns: 1fr; } }
+
+  .footer__logo-name {
+    font-family: var(--font-head); font-weight: 900; font-size: 1.4rem; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .footer__logo-slogan {
+    font-family: var(--font-body); font-style: italic;
+    font-size: .82rem; color: rgba(255,255,255,.45); margin-bottom: 16px;
+  }
+  .footer__desc { font-size: .85rem; color: rgba(255,255,255,.5); line-height: 1.7; max-width: 280px; margin-bottom: 24px; font-family: var(--font-head); }
+  .footer__social { display: flex; gap: 10px; }
+  .footer__soc-btn {
+    width: 38px; height: 38px; border-radius: var(--r-sm);
+    background: rgba(255,255,255,.08);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .footer__soc-btn:hover { background: var(--red); }
+  .footer__soc-btn svg { color: rgba(255,255,255,.7); }
+
+  .footer__col-title {
+    font-family: var(--font-head); font-size: .75rem; font-weight: 800;
+    color: var(--white); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--red);
+  }
+  .footer__links { display: flex; flex-direction: column; gap: 10px; }
+  .footer__links a {
+    font-family: var(--font-head); font-size: .82rem; color: rgba(255,255,255,.5);
+    transition: color .2s;
+  }
+  .footer__links a:hover { color: var(--white); }
+
+  .footer__bottom {
+    border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-family: var(--font-head); font-size: .78rem; color: rgba(255,255,255,.35);
+  }
+  .footer__mec-badge {
+    background: rgba(255,255,255,.07); padding: 7px 14px;
+    border-radius: var(--r-sm); color: rgba(255,255,255,.5);
+    font-size: .75rem; font-weight: 600;
+  }
+
+  /* ─── WA FLOAT ──────── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 28px rgba(37,211,102,.45);
+    transition: transform .2s, box-shadow .2s;
+    animation: waf 3.5s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 10px 36px rgba(37,211,102,.55); }
+  @keyframes waf { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+  /* ─── SCROLL ANIM ───── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ────── */
+  @media(max-width:768px){
+    .section, .section-lg { padding: 64px 0; }
+    .hero__content { padding-top: 80px; padding-bottom: 60px; }
+    .hero__stats { flex-direction: row; }
+    .nav__tel { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <span class="topbar__pill">NOVIDADE</span>
+  <strong>CrediVértix:</strong> Pague 50% após se formar — sem burocracia, sem banco.
+  <a href="#credivértix" style="color:rgba(255,255,255,.7);text-decoration:underline;font-weight:600;">Saiba mais →</a>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">
+      <div class="nav__logo-icon">
+        <!-- V mark symbol -->
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="4" fill="#003274"/>
+          <path d="M8 10L20 30L32 10" stroke="#bb1f27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M14 10L20 22L26 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <span class="nav__logo-text">UNIVÉRTIX</span>
+        <span class="nav__logo-sub">Matipó · Minas Gerais</span>
+      </div>
+    </a>
+    <div class="nav__right">
+      <span class="nav__tel">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .9h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (31) 3873-2199
+      </span>
+      <a href="#cta" class="btn btn--red" style="padding:10px 20px;font-size:.82rem;">Inscreva-se</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__stripe"></div>
+  <div class="hero__shape"></div>
+  <div class="hero__shape2"></div>
+
+  <div class="hero__content container">
+    <div class="hero__eyebrow">
+      <span class="hero__eyebrow-dot"></span>
+      Vestibular Aberto · 2025/2
+    </div>
+    <h1 class="hero__title">
+      Ensino superior com<br>
+      <span>prática desde o 1º período</span>
+    </h1>
+    <p class="hero__slogan">"Uma única ESCOLHA, uma só UNIVÉRTIX."</p>
+    <p class="hero__subtitle">
+      Cursos com nota máxima no MEC, infraestrutura acima do padrão, financiamento próprio e acesso direto à coordenação. Aqui você pratica mais que a média.
+    </p>
+    <div class="hero__actions">
+      <a href="#cta" class="btn btn--red btn--lg">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Fazer Teste Vocacional Grátis
+      </a>
+      <a href="https://wa.me/553138732199" class="btn btn--outline-white btn--lg">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <span class="hero__stat-num">4<span>.</span>500<span>+</span></span>
+        <span class="hero__stat-lbl">Alunos Ativos</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">25<span>+</span></span>
+        <span class="hero__stat-lbl">Cursos</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">94<span>%</span></span>
+        <span class="hero__stat-lbl">Com Benefícios</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">10<span>k+</span></span>
+        <span class="hero__stat-lbl">Egressos</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">20<span>+</span></span>
+        <span class="hero__stat-lbl">Anos</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">19</span>
+        <span class="hero__stat-lbl">Estados</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CrediVértix band -->
+<div class="credband" id="credivértix">
+  <div class="credband__inner">
+    <span class="credband__icon">💳</span>
+    <span class="credband__text">
+      <strong>CrediVértix —</strong> O único financiamento próprio da região.
+    </span>
+    <span class="credband__highlight">Pague 50% só depois de formado</span>
+    <span class="credband__text">Sem banco. Sem burocracia.</span>
+  </div>
+</div>
+
+<!-- Trust bar -->
+<div class="trustbar">
+  <div class="trustbar__inner">
+    <div class="trustbar__item">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Nota máxima no MEC
+    </div>
+    <div class="trustbar__divider"></div>
+    <div class="trustbar__item">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3"/></svg>
+      Infraestrutura própria de ponta
+    </div>
+    <div class="trustbar__divider"></div>
+    <div class="trustbar__item">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      Aqui você fala com quem resolve
+    </div>
+    <div class="trustbar__divider"></div>
+    <div class="trustbar__item">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      +20 anos de tradição
+    </div>
+  </div>
+</div>
+
+<!-- Methodology -->
+<section class="method section reveal">
+  <div class="container">
+    <div class="method__grid">
+      <div>
+        <div class="tag">Nossa Metodologia</div>
+        <h2 class="sec-title" style="margin-bottom:10px;">Aqui você não espera<br>para aprender</h2>
+        <p class="sec-sub" style="margin-bottom:36px;">Da teoria à prática no mesmo semestre. Laboratórios modernos, campos reais e projetos com impacto desde o início da sua formação.</p>
+        <div class="method__steps">
+          <div class="method__step active">
+            <div class="method__step-num">1</div>
+            <div>
+              <p class="method__step-title">Início — 1º Período</p>
+              <p class="method__step-desc">Contato com a prática desde o primeiro dia. Laboratórios modernos à sua disposição logo na primeira semana de aula.</p>
+            </div>
+          </div>
+          <div class="method__step">
+            <div class="method__step-num">2</div>
+            <div>
+              <p class="method__step-title">Desenvolvimento — Meio do Curso</p>
+              <p class="method__step-desc">Estágios supervisionados, campos reais de atuação e projetos com impacto direto na comunidade. Você cresce fazendo.</p>
+            </div>
+          </div>
+          <div class="method__step">
+            <div class="method__step-num">3</div>
+            <div>
+              <p class="method__step-title">Formado — Pronto para o Mercado</p>
+              <p class="method__step-desc">Portfólio prático, rede de contatos sólida e a confiança de quem exerceu a profissão muito antes de se formar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method__visual">
+        <img src="https://matipo.univertix.edu.br/_next/image?url=%2Fimages%2Fpages%2Fpesquisa%2Fbanner-hero.jpg&w=1920&q=75" alt="Infraestrutura Univértix Matipó" loading="lazy">
+        <div class="method__visual-play">
+          <div class="method__play-btn">
+            <svg width="26" height="26" fill="white" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+        <div class="method__visual-caption">
+          🎓 Conheça a estrutura em 2 minutos — assista ao vídeo
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="why section reveal">
+  <div class="container">
+    <div class="sec-header">
+      <div class="tag">Diferenciais</div>
+      <h2 class="sec-title">Por que Univértix Matipó?</h2>
+      <p class="sec-sub">Uma instituição construída para o mercado real, com valores sólidos e estrutura acima do padrão para uma cidade do interior.</p>
+    </div>
+
+    <div class="why__grid">
+      <div class="why__card">
+        <div class="why__icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div>
+          <p class="why__card-title">Cursos com nota máxima no MEC</p>
+          <p class="why__card-desc">Excelência acadêmica reconhecida pelo Ministério da Educação. Diploma de peso, formação reconhecida em todo o Brasil.</p>
+        </div>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3"/><path d="M9 7h1m-1 4h1m4-4h1m-1 4h1"/></svg>
+        </div>
+        <div>
+          <p class="why__card-title">Infraestrutura acima do padrão</p>
+          <p class="why__card-desc">Dezenas de laboratórios modernos, clínica escola, simulações realísticas. Estrutura que surpreende pelo tamanho da cidade.</p>
+        </div>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        </div>
+        <div>
+          <p class="why__card-title">CrediVértix — financiamento próprio</p>
+          <p class="why__card-desc">94% dos alunos com algum benefício: FIES, PROUNI ou CrediVértix. Você entra sem desculpa financeira para não se formar.</p>
+        </div>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <p class="why__card-title">Gestão próxima e acesso direto</p>
+          <p class="why__card-desc">Você fala com quem resolve. Sem burocracia de grandes conglomerados: alunos e famílias têm acesso direto à diretoria.</p>
+        </div>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <div>
+          <p class="why__card-title">Impacto social e projetos reais</p>
+          <p class="why__card-desc">Enquanto você aprende, transforma vidas. Clínica escola com milhares de atendimentos. Propósito que vai além da sala de aula.</p>
+        </div>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <p class="why__card-title">Formação com valores sólidos</p>
+          <p class="why__card-desc">Seriedade, compromisso, ética e dedicação como fundamento. Uma formação que vai além do técnico e humaniza profissionais.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why__quote-block">
+      <div class="why__quote-avatar">
+        <img src="https://matipo.univertix.edu.br/_next/image?url=%2Fimages%2Fpages%2Fpesquisa%2Ficon%2Ficone-alunos.png&w=128&q=75" alt="Direção Matipó">
+      </div>
+      <div>
+        <p class="why__quote-text">"Aqui o aluno não decora. Ele pratica e vivencia a profissão desde o primeiro período. A universidade onde você pratica mais que a média."</p>
+        <p class="why__quote-author">— Direção Univértix Matipó</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Pillars -->
+<section class="pillars section-sm reveal">
+  <div class="container">
+    <div class="sec-header sec-header--center">
+      <div class="tag">Nossa Cultura</div>
+      <h2 class="sec-title">Os 7 Pilares da Nossa Casa</h2>
+      <p class="sec-sub">Uma cultura forte construída pelo nosso mantenedor, que sustenta cada decisão da instituição.</p>
+    </div>
+    <div class="pillars__grid">
+      <div class="pillar-card">
+        <div class="pillar-card__icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <p class="pillar-card__label">Compromisso</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-card__icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <p class="pillar-card__label">Seriedade</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-card__icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <p class="pillar-card__label">Muito Trabalho</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-card__icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <p class="pillar-card__label">Dedicação</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-card__icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+        <p class="pillar-card__label">Fé em Deus</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-card__icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0-1.2-.504-2.285-1.312-3.063L21 6l-3 .563A8.965 8.965 0 0012 4a9 9 0 100 18 8.99 8.99 0 006-2.313L21 21l-1.312-2.938C20.496 17.287 21 16.2 21 15"/></svg></div>
+        <p class="pillar-card__label">Honestidade</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-card__icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <p class="pillar-card__label">Relacionamento</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials section reveal" style="background:var(--bg-section);">
+  <div class="container">
+    <div class="sec-header sec-header--center">
+      <div class="tag">Depoimentos</div>
+      <h2 class="sec-title">Quem já está vivendo isso</h2>
+      <p class="sec-sub">Histórias reais de alunos e egressos que escolheram a Univértix e transformaram sua trajetória.</p>
+    </div>
+    <div class="testimonials__grid">
+      <div class="tcard">
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">"Não acreditava que ia atuar tão cedo em laboratório de ponta. Desde o primeiro semestre já estava praticando tudo que aprendia em sala."</p>
+        <div class="tcard__author">
+          <div class="tcard__avatar">M</div>
+          <div>
+            <p class="tcard__name">Maria</p>
+            <p class="tcard__role">Aluna · Área da Saúde</p>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">"Hoje atuo na minha área graças aos contatos que fiz durante o estágio. A rede de contatos construída aqui é real e funciona."</p>
+        <div class="tcard__author">
+          <div class="tcard__avatar">J</div>
+          <div>
+            <p class="tcard__name">João</p>
+            <p class="tcard__role">Egresso · Já no mercado</p>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">"Vim de longe por causa da estrutura e do CrediVértix. Foi a única forma que encontrei de me formar sem me endividar nos bancos."</p>
+        <div class="tcard__author">
+          <div class="tcard__avatar">A</div>
+          <div>
+            <p class="tcard__name">Ana</p>
+            <p class="tcard__role">Caloura · Veio de outra cidade</p>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard__stars">★★★★★</div>
+        <p class="tcard__text">"A proximidade com os professores faz toda a diferença. Aqui você fala diretamente com a coordenação e tem resposta na hora."</p>
+        <div class="tcard__author">
+          <div class="tcard__avatar">L</div>
+          <div>
+            <p class="tcard__name">Lucas</p>
+            <p class="tcard__role">Aluno · 3º Período</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="location section reveal">
+  <div class="container">
+    <div class="sec-header sec-header--center">
+      <div class="tag">Como Chegar</div>
+      <h2 class="sec-title">Univértix Matipó</h2>
+      <p class="sec-sub">Campus bem localizado com transporte parceiro diário saindo de Manhuaçu, Abre Campo e região.</p>
+    </div>
+    <div class="location__grid">
+      <div class="location__map">
+        <iframe
+          src="https://maps.google.com/maps?q=Rodovia+MG+329+Km+02+Matip%C3%B3+MG&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Localização Univértix Matipó">
+        </iframe>
+      </div>
+      <div class="location__items">
+        <div class="location__item">
+          <div class="location__ico">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="location__item-title">Endereço</p>
+            <p class="location__item-text">Rodovia MG 329, Km 02 — Zona Rural<br>Matipó / MG — CEP: 35367-000</p>
+          </div>
+        </div>
+        <div class="location__item">
+          <div class="location__ico">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3m-5 8h8m-4-4l4 4-4 4"/></svg>
+          </div>
+          <div>
+            <p class="location__item-title">Transporte Parceiro</p>
+            <p class="location__item-text">Saída diária de Manhuaçu, Abre Campo e região. Consulte horários com a nossa equipe.</p>
+          </div>
+        </div>
+        <div class="location__item">
+          <div class="location__ico">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <p class="location__item-title">Moradia</p>
+            <p class="location__item-text">Custo de vida acessível com diversas opções de moradia estudantil próximas ao campus.</p>
+          </div>
+        </div>
+        <a href="https://wa.me/553138732199" class="btn btn--blue" style="align-self:flex-start;">
+          Tirar dúvidas sobre transporte e moradia
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section reveal" style="background:var(--bg-section);">
+  <div class="container">
+    <div class="sec-header sec-header--center">
+      <div class="tag">Dúvidas Frequentes</div>
+      <h2 class="sec-title">Perguntas Frequentes</h2>
+      <p class="sec-sub">Tudo que você precisa saber antes de se inscrever no vestibular.</p>
+    </div>
+    <div class="faq__list">
+      <div class="faq__item open">
+        <button class="faq__q">Como funciona o CrediVértix?
+          <span class="faq__chevron"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__a">É o nosso financiamento próprio, sem banco e sem burocracia. Você paga metade do custo do curso enquanto estuda e o restante apenas depois de formado e ingressar no mercado de trabalho.</div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Preciso ter feito ENEM para ingressar?
+          <span class="faq__chevron"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__a">Não é obrigatório. Você pode ingressar pelo nosso vestibular online ou presencial, agendado no dia mais conveniente para você. O ENEM pode ser usado para obter bolsas de desconto.</div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">A faculdade oferece bolsas de estudo?
+          <span class="faq__chevron"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__a">Sim! 94% dos nossos alunos possuem algum tipo de benefício: FIES, PROUNI, bolsas por nota do ENEM, vestibulares específicos de bolsas e convênios com empresas parceiras da região.</div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Como é o vestibular da Univértix?
+          <span class="faq__chevron"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__a">Consiste em redação e questões objetivas. Pode ser realizado 100% online, no horário que for mais conveniente para você. Simples e sem burocracia.</div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Quando começam as aulas?
+          <span class="faq__chevron"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__a">Temos turmas iniciando a cada semestre. Fale com nossa equipe via WhatsApp para confirmar a data de início da próxima turma e garantir sua vaga.</div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Quais cursos são oferecidos em Matipó?
+          <span class="faq__chevron"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__a">Oferecemos mais de 25 cursos nas áreas de Saúde, Exatas e Humanas com forte carga prática. Entre em contato para receber a lista completa com valores atualizados.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final -->
+<section class="cta-sec" id="cta">
+  <div class="cta-sec__inner">
+    <div class="tag tag--light">Sua vaga está esperando</div>
+    <h2 class="cta-sec__title">Sua vaga começa com<br><span>2 minutos</span></h2>
+    <p class="cta-sec__sub">Faça o teste vocacional gratuito, descubra o curso ideal e fale com nossa coordenação sem compromisso.</p>
+    <div class="cta-sec__actions">
+      <a href="https://matipo.univertix.edu.br/teste" class="btn btn--red btn--lg">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Fazer Teste Vocacional Grátis
+      </a>
+      <a href="https://wa.me/553138732199" class="btn btn--outline-white btn--lg">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+    <p class="cta-sec__footnote">Dúvidas por telefone: <a href="tel:+553138732199">(31) 3873-2199</a></p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <svg viewBox="0 0 40 40" fill="none" width="36" height="36"><rect width="40" height="40" rx="4" fill="#003274"/><path d="M8 10L20 30L32 10" stroke="#bb1f27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10L20 22L26 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="footer__logo-name">UNIVÉRTIX</span>
+        </div>
+        <p class="footer__logo-slogan">"Um Centro Universitário feito com você."</p>
+        <p class="footer__desc">Centro Universitário com mais de 20 anos de tradição, nota máxima no MEC, e o único financiamento próprio da região.</p>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/univertixoficial/" class="footer__soc-btn" aria-label="Instagram">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCVkdGkGVuEBQ88SaLYQWICw" class="footer__soc-btn" aria-label="YouTube">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/school/univertix/" class="footer__soc-btn" aria-label="LinkedIn">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-title">Institucional</p>
+        <div class="footer__links">
+          <a href="https://matipo.univertix.edu.br/institucional">A Instituição</a>
+          <a href="https://matipo.univertix.edu.br/biblioteca">Biblioteca</a>
+          <a href="https://matipo.univertix.edu.br/institucional#docentes">Docentes</a>
+          <a href="https://matipo.univertix.edu.br/relatorio-de-transparencia-salarial">Transparência Salarial</a>
+          <a href="https://matipo.univertix.edu.br/vagas-pcd">Vagas Inclusivas</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-title">Acesso Rápido</p>
+        <div class="footer__links">
+          <a href="https://soegarsociedade156443.rm.cloudtotvs.com.br/FrameHTML/Web/App/Edu/PortalEducacional/">Portal do Aluno</a>
+          <a href="https://matipo.univertix.edu.br/extensao#atividades-academicas">Ativ. Complementares</a>
+          <a href="https://matipo.univertix.edu.br/egresso">Egressos</a>
+          <a href="https://drive.google.com/file/d/1vZFVFIEEDLrbzok5_kI83TwBuTHPPCEb/view">Calendário Acadêmico</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-title">Contato</p>
+        <div class="footer__links">
+          <a href="tel:+553138732199">(31) 3873-2199</a>
+          <a href="https://wa.me/553138732199">WhatsApp</a>
+          <a href="https://matipo.univertix.edu.br/teste">Teste Vocacional</a>
+          <a href="https://matipo.univertix.edu.br/institucional#secretaria-academica">Secretaria</a>
+          <a href="https://univertix.edu.br">univertix.edu.br</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Centro Universitário Univértix · Todos os direitos reservados</span>
+      <a href="https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/NDg0Ng==" target="_blank" class="footer__mec-badge">🎓 e-MEC nº 4846 — Reconhecido pelo MEC</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/553138732199" class="wa-float" aria-label="Falar no WhatsApp">
+  <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq__q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq__item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq__item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Method steps hover active
+  document.querySelectorAll('.method__step').forEach(step => {
+    step.addEventListener('mouseenter', () => {
+      document.querySelectorAll('.method__step').forEach(s => s.classList.remove('active'));
+      step.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
